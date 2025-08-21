@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Roles and Resume Upload</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+            min-height: 100vh; /* Ensures the body takes up the full height of the viewport */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 600px;
+            background-color: transparent;
+            padding: 30px;
+            scroll-padding-top: 30px;
+            position:flex;
+            align-content: center;
+    
+            border-radius: 37px;
+           
+            margin: auto; /* Center the container */
+        }
+
+        h2 {
+            text-align: center;
+            
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .job-roles {
+            margin-bottom: 20px;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #050809;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #6e886e;
+        }
+
+        .hidden {
+            display: none;
+        }
+       
+
+
+  
+ 
+  
+  /* Footer Bottom */
+  .footer-bottom {
+    margin-top: 40px;
+    text-align: center;
+    border-top: 1px solid transparent;
+    padding-top: 15px;
+    font-size: 0.9rem;
+  }
+
+  footer {
+    background-color: transparent; /* Set background to transparent */
+    color: #fff; /* White text */
+    padding: 40px 0;
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .footer-row {
+      flex-direction: column;
+    }
+    
+    .footer-col {
+      flex-basis: 100%;
+      text-align: center;
+    }
+  
+    .footer-col ul {
+      text-align: center;
+    }
+  
+    .social-links {
+      justify-content: center;
+    }
+  }
+  
+
+  
+
+       /* Start Header */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    
+    background-color: white;
+    padding: 2rem 9%;
+}
+
+.header.sticky {
+    background-color: #FFF;
+    box-shadow: var(--boxShadow);
+}
+
+.header .logo {
+    color: var(--mainColor);
+    font-size: 2.3rem;
+}
+
+.header .logo svg {
+    padding-left: .5rem;
+}
+
+.header .navbar a {
+    margin: 0 1rem;
+    font-size: 1.7rem;
+    color: var(--mainColor);
+}
+
+.header .navbar a:hover {
+    color: var(--mainColorHover);
+}
+
+.header .btn {
+    margin-top: 0;
+}
+
+.header .nav-toggler {
+    width: 44px;
+    height: 34px;
+    margin-right: 15px;
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    display: none;
+}
+
+.header .nav-toggler.active {
+    z-index: 1;
+}
+
+.header .nav-toggler span {
+    height: 2px;
+    width: 30px;
+    display: block;
+    background-color: var(--mainColor);
+    position: relative;
+}
+
+.header .nav-toggler.active span {
+    background-color: transparent;
+}
+
+.header .nav-toggler span::before,
+.header .nav-toggler span::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(#0A84FF);
+}
+
+.header .nav-toggler:hover span,
+.header .nav-toggler:hover span::before,
+.header .nav-toggler:hover span::after {
+    background-color: var(--mainColorHover);
+}
+
+.header .nav-toggler.active:hover span {
+    background-color: #0A84FF;
+}
+
+.header .nav-toggler span::before {
+    transform: translateY(-8px);
+    -webkit-transform: translateY(-8px);
+    -moz-transform: translateY(-8px);
+    -ms-transform: translateY(-8px);
+    -o-transform: translateY(-8px);
+}
+
+.header .nav-toggler.active span::before {
+    transform: rotate(45deg);
+    -webkit-transform: rotate(45deg);
+    -moz-transform: rotate(45deg);
+    -ms-transform: rotate(45deg);
+    -o-transform: rotate(45deg);
+}
+
+.header .nav-toggler span::after {
+    transform: translateY(8px);
+    -webkit-transform: translateY(8px);
+    -moz-transform: translateY(8px);
+    -ms-transform: translateY(8px);
+    -o-transform: translateY(8px);
+}
+
+.header .nav-toggler.active span::after {
+    transform: rotate(-45deg);
+    -webkit-transform: rotate(-45deg);
+    -moz-transform: rotate(-45deg);
+    -ms-transform: rotate(-45deg);
+    -o-transform: rotate(-45deg);
+}
+.hidden {
+        display: none;
+    }
+    </style>
+</head>
+<body>
+    <link rel="stylesheet" href="static/css/styles.css">
+    <header class="header">
+        <head>
+            <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+        </head>
+        
+
+        <button type="button" class="nav-toggler" name="togglerButton">
+         
+        </button>
+        <a href="#home" class="logo">C A C S A</a>
+        <nav class="navbar">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('online_class') }}">Online Classes</a>
+            <a href="{{ url_for('webinar') }}">Webinars</a>         
+            <a href="{{ url_for('about') }}">About US</a>
+            <a href="{{ url_for('feedback') }}">Feedback</a>
+            <a href="javascript:void(0)" id="logout-btn">Log out</a>
+
+        </nav>
+    </header>
+    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+        
+    <div class="btn">
+<div class = "container">
+
+</div>
+
+    <center>
+        <div class="container">
+            <h2>Candidate Profile Score Calculator</h2>
+<h3>Welcome, {% if session.get('full_name') %}{{ session['full_name'] }}{% else %}Guest{% endif %}!</h3>
+
+<div class="job-roles">
+    <h3>Select a Job Role</h3>
+    <select id="job-role" onchange="showTitles()">
+        <option value="">--Select Job Role--</option>
+        <option value="Developer">Developer</option>
+        <option value="Engineer">Engineer</option>
+        <option value="Architect">Architect</option>
+        <option value="Cloud">Cloud</option>
+        <option value="Designer">Designer</option>
+        <option value="DevOps">DevOps</option>
+        <option value="Data">Data</option>
+    </select>
+</div>
+
+<div id="job-titles" class="hidden">
+    <h3>Select a Job Title</h3>
+    <select id="job-title">
+        <!-- Job Titles will be dynamically loaded here based on the selected job role -->
+    </select>
+</div>
+
+<div id="resume-upload" class="hidden">
+    <h3>Upload Your Resume</h3>
+    <form id="upload-form" action="/upload" method="POST" enctype="multipart/form-data">
+        <!-- Hidden input for email -->
+        <input type="hidden" id="email" name="email" value="{{ session.get('email') }}" required>
+        
+        <label for="resume">Resume:</label>
+        <input type="file" id="resume" name="resume" required>
+
+        <div id="missingSkills" class="hidden">
+            <h3>Missing Skills:</h3>
+            <ul></ul>
+        </div>
+        
+        <button type="submit" id="upload-btn">Upload</button>
+    </form>
+</div>
+
+</div>
+    <footer>
+        <div class="credit">Designed By <span>CACSA Group</span> - All Rights Reserved &copy;</div>
+    </footer>
+
+
+    <script>
+        // Job role options for job titles
+        const jobTitleOptions = {
+            Developer: ["Frontend Developer", "Backend Developer"],
+            Engineer: ["Mechanical Engineer", "Electrical Engineer"],
+            Architect: ["Solution Architect", "Enterprise Architect"],
+            Cloud: ["Cloud Architect", "Cloud Engineer"],
+            Designer: ["UI Designer", "UX Designer"],
+            DevOps: ["DevOps Engineer", "Site Reliability Engineer"],
+            Data: ["Data Scientist", "Data Analyst"]
+        };
+    
+        function showTitles() {
+            const jobRole = document.getElementById('job-role').value;
+            const jobTitles = document.getElementById('job-titles');
+            const jobTitleSelect = document.getElementById('job-title');
+            const resumeUpload = document.getElementById('resume-upload');
+    
+            jobTitleSelect.innerHTML = ''; // Clear previous options
+            const defaultOption = document.createElement('option');
+            defaultOption.value = "";
+            defaultOption.textContent = "--Select Job Title--";
+            jobTitleSelect.appendChild(defaultOption);
+    
+            jobTitles.classList.add('hidden');
+            resumeUpload.classList.add('hidden');
+    
+            if (jobRole && jobTitleOptions[jobRole]) {
+                jobTitles.classList.remove('hidden');
+                jobTitleOptions[jobRole].forEach(title => {
+                    const option = document.createElement('option');
+                    option.value = title;
+                    option.textContent = title;
+                    jobTitleSelect.appendChild(option);
+                });
+            }
+    
+            // Show resume upload once a job title is selected
+            jobTitleSelect.addEventListener('change', function() {
+                resumeUpload.classList.toggle('hidden', !this.value);
+            });
+        }
+    
+        // Display missing skills on the page
+        function displayMissingSkills(missingSkills) {
+            const skillsContainer = document.querySelector("#missingSkills ul");
+            skillsContainer.innerHTML = "";
+            missingSkills.forEach(skill => {
+                const listItem = document.createElement("li");
+                listItem.textContent = skill;
+                skillsContainer.appendChild(listItem);
+            });
+    
+            document.getElementById("missingSkills").classList.remove("hidden");
+        }
+    
+        // Form submission
+        document.getElementById("upload-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+    
+            const jobTitle = document.getElementById("job-title").value;
+            const fileInput = document.getElementById("resume");
+    
+            // File type validation
+            const file = fileInput.files[0];
+            if (file && !['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'].includes(file.type)) {
+                alert('Please upload a valid resume file (PDF or DOCX).');
+                return;
+            }
+    
+            if (jobTitle && fileInput.files.length > 0) {
+                const formData = new FormData(this);
+                document.getElementById('upload-btn').disabled = true;  // Disable the button during upload
+    
+                fetch('/upload', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('upload-btn').disabled = false;  // Re-enable the button
+    
+                    if (data.success) {
+                        alert('Resume uploaded successfully!');
+                        // Show missing skills after successful upload
+                        displayMissingSkills(data.missingSkills); 
+                    } else {
+                        alert('Error uploading resume: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Upload Error:', error);
+                    alert('Error uploading resume. ' + error.message);
+                    document.getElementById('upload-btn').disabled = false;  // Re-enable the button
+                });
+            } else {
+                alert("Please select a job title and upload a resume.");
+            }
+        });
+    
+        // Logout functionality
+        document.getElementById("logout-btn").addEventListener("click", function(event) {
+            event.preventDefault();
+    
+            fetch('/logout', {
+                method: 'POST',
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Logout failed');
+                }
+                window.location.href = '/login';
+            })
+            .catch(error => {
+                console.error('Logout Error:', error);
+                alert('Error logging out. ' + error.message);
+            });
+        });
+    </script>
+    
+    
+
+</body>
+</html>
